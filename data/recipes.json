@@ -1,0 +1,288 @@
+[
+  {
+    "id": "recipe-001",
+    "name": "감자채볶음",
+    "category": "반찬",
+    "cookingTime": 15,
+    "difficulty": "easy",
+    "servings": 2,
+    "childFriendly": {
+      "minAge": 3,
+      "allergens": [],
+      "spicy": false
+    },
+    "ingredients": [
+      { "name": "감자", "quantity": 2, "unit": "개" },
+      { "name": "당근", "quantity": 0.5, "unit": "개" },
+      { "name": "양파", "quantity": 0.5, "unit": "개" },
+      { "name": "식용유", "quantity": 2, "unit": "큰술" },
+      { "name": "소금", "quantity": 1, "unit": "작은술" }
+    ],
+    "steps": [
+      "감자와 당근을 채썰어 준비합니다",
+      "양파도 얇게 채썰어줍니다",
+      "팬에 식용유를 두르고 양파를 먼저 �볶습니다",
+      "감자와 당근을 넣고 중불에서 볶습니다",
+      "소금으로 간하고 3분 더 볶으면 완성"
+    ],
+    "thumbnailUrl": null
+  },
+  {
+    "id": "recipe-002",
+    "name": "계란말이",
+    "category": "반찬",
+    "cookingTime": 10,
+    "difficulty": "easy",
+    "servings": 2,
+    "childFriendly": {
+      "minAge": 1,
+      "allergens": ["계란"],
+      "spicy": false
+    },
+    "ingredients": [
+      { "name": "계란", "quantity": 3, "unit": "개" },
+      { "name": "대파", "quantity": 1, "unit": "대" },
+      { "name": "소금", "quantity": 0.5, "unit": "작은술" },
+      { "name": "식용유", "quantity": 1, "unit": "큰술" }
+    ],
+    "steps": [
+      "계란을 풀어서 소금으로 간합니다",
+      "대파를 잘게 썰어 계란물에 섞습니다",
+      "팬에 기름을 두르고 계란물을 부어줍니다",
+      "약불에서 익히면서 돌돌 말아줍니다",
+      "노릇하게 익으면 완성"
+    ],
+    "thumbnailUrl": null
+  },
+  {
+    "id": "recipe-003",
+    "name": "된장찌개",
+    "category": "국/찌개",
+    "cookingTime": 20,
+    "difficulty": "easy",
+    "servings": 3,
+    "childFriendly": {
+      "minAge": 2,
+      "allergens": ["대두"],
+      "spicy": false
+    },
+    "ingredients": [
+      { "name": "두부", "quantity": 1, "unit": "팩" },
+      { "name": "양파", "quantity": 1, "unit": "개" },
+      { "name": "감자", "quantity": 1, "unit": "개" },
+      { "name": "대파", "quantity": 1, "unit": "대" },
+      { "name": "된장", "quantity": 2, "unit": "큰술" },
+      { "name": "물", "quantity": 3, "unit": "컵" }
+    ],
+    "steps": [
+      "감자와 양파를 먹기 좋게 썹니다",
+      "냄비에 물을 끓이고 된장을 풀어줍니다",
+      "감자와 양파를 넣고 끓입니다",
+      "두부와 대파를 넣고 5분 더 끓입니다",
+      "간을 보고 완성"
+    ],
+    "thumbnailUrl": null
+  },
+  {
+    "id": "recipe-004",
+    "name": "김치볶음밥",
+    "category": "밥",
+    "cookingTime": 15,
+    "difficulty": "easy",
+    "servings": 2,
+    "childFriendly": {
+      "minAge": 5,
+      "allergens": [],
+      "spicy": true
+    },
+    "ingredients": [
+      { "name": "밥", "quantity": 2, "unit": "공기" },
+      { "name": "김치", "quantity": 200, "unit": "g" },
+      { "name": "돼지고기", "quantity": 100, "unit": "g" },
+      { "name": "계란", "quantity": 2, "unit": "개" },
+      { "name": "식용유", "quantity": 2, "unit": "큰술" },
+      { "name": "참기름", "quantity": 1, "unit": "작은술" }
+    ],
+    "steps": [
+      "김치는 잘게 썰고 돼지고기도 한입 크기로 썹니다",
+      "팬에 기름을 두르고 돼지고기를 볶습니다",
+      "김치를 넣고 함께 볶아줍니다",
+      "밥을 넣고 골고루 섞어가며 볶습니다",
+      "계란 프라이를 올려 완성"
+    ],
+    "thumbnailUrl": null
+  },
+  {
+    "id": "recipe-005",
+    "name": "소불고기",
+    "category": "메인요리",
+    "cookingTime": 30,
+    "difficulty": "medium",
+    "servings": 3,
+    "childFriendly": {
+      "minAge": 3,
+      "allergens": ["대두"],
+      "spicy": false
+    },
+    "ingredients": [
+      { "name": "소고기", "quantity": 300, "unit": "g" },
+      { "name": "양파", "quantity": 1, "unit": "개" },
+      { "name": "당근", "quantity": 0.5, "unit": "개" },
+      { "name": "대파", "quantity": 1, "unit": "대" },
+      { "name": "간장", "quantity": 3, "unit": "큰술" },
+      { "name": "설탕", "quantity": 2, "unit": "큰술" },
+      { "name": "참기름", "quantity": 1, "unit": "큰술" },
+      { "name": "마늘", "quantity": 3, "unit": "개" }
+    ],
+    "steps": [
+      "소고기는 얇게 썰어 준비합니다",
+      "간장, 설탕, 참기름, 다진 마늘로 양념장을 만듭니다",
+      "소고기에 양념장을 넣고 30분간 재워둡니다",
+      "양파와 당근을 채썰어 준비합니다",
+      "팬에 재운 고기와 채소를 함께 볶아 완성"
+    ],
+    "thumbnailUrl": null
+  },
+  {
+    "id": "recipe-006",
+    "name": "콩나물무침",
+    "category": "반찬",
+    "cookingTime": 10,
+    "difficulty": "easy",
+    "servings": 2,
+    "childFriendly": {
+      "minAge": 3,
+      "allergens": ["대두"],
+      "spicy": false
+    },
+    "ingredients": [
+      { "name": "콩나물", "quantity": 1, "unit": "봉" },
+      { "name": "대파", "quantity": 0.5, "unit": "대" },
+      { "name": "간장", "quantity": 1, "unit": "큰술" },
+      { "name": "참기름", "quantity": 1, "unit": "작은술" },
+      { "name": "깨", "quantity": 1, "unit": "작은술" }
+    ],
+    "steps": [
+      "콩나물을 깨끗이 씻습니다",
+      "끓는 물에 콩나물을 넣고 3분간 삶습니다",
+      "찬물에 헹구고 물기를 뺍니다",
+      "간장, 참기름, 다진 파를 넣고 무쳐줍니다",
+      "깨를 뿌려 완성"
+    ],
+    "thumbnailUrl": null
+  },
+  {
+    "id": "recipe-007",
+    "name": "카레라이스",
+    "category": "밥",
+    "cookingTime": 35,
+    "difficulty": "easy",
+    "servings": 4,
+    "childFriendly": {
+      "minAge": 3,
+      "allergens": [],
+      "spicy": false
+    },
+    "ingredients": [
+      { "name": "감자", "quantity": 2, "unit": "개" },
+      { "name": "당근", "quantity": 1, "unit": "개" },
+      { "name": "양파", "quantity": 2, "unit": "개" },
+      { "name": "돼지고기", "quantity": 200, "unit": "g" },
+      { "name": "카레가루", "quantity": 100, "unit": "g" },
+      { "name": "물", "quantity": 4, "unit": "컵" }
+    ],
+    "steps": [
+      "감자, 당근, 양파를 큼직하게 썹니다",
+      "돼지고기는 한입 크기로 썰어줍니다",
+      "냄비에 기름을 두르고 고기를 볶습니다",
+      "채소와 물을 넣고 20분간 끓입니다",
+      "카레가루를 넣고 녹여가며 5분 더 끓여 완성"
+    ],
+    "thumbnailUrl": null
+  },
+  {
+    "id": "recipe-008",
+    "name": "시금치나물",
+    "category": "반찬",
+    "cookingTime": 10,
+    "difficulty": "easy",
+    "servings": 2,
+    "childFriendly": {
+      "minAge": 2,
+      "allergens": [],
+      "spicy": false
+    },
+    "ingredients": [
+      { "name": "시금치", "quantity": 1, "unit": "묶음" },
+      { "name": "마늘", "quantity": 2, "unit": "개" },
+      { "name": "간장", "quantity": 1, "unit": "큰술" },
+      { "name": "참기름", "quantity": 1, "unit": "작은술" },
+      { "name": "깨", "quantity": 1, "unit": "작은술" }
+    ],
+    "steps": [
+      "시금치를 깨끗이 씻습니다",
+      "끓는 물에 시금치를 데쳐줍니다",
+      "찬물에 헹구고 물기를 꽉 짜줍니다",
+      "간장, 다진 마늘, 참기름으로 무쳐줍니다",
+      "깨를 뿌려 완성"
+    ],
+    "thumbnailUrl": null
+  },
+  {
+    "id": "recipe-009",
+    "name": "닭볶음탕",
+    "category": "메인요리",
+    "cookingTime": 40,
+    "difficulty": "medium",
+    "servings": 4,
+    "childFriendly": {
+      "minAge": 5,
+      "allergens": [],
+      "spicy": true
+    },
+    "ingredients": [
+      { "name": "닭고기", "quantity": 600, "unit": "g" },
+      { "name": "감자", "quantity": 2, "unit": "개" },
+      { "name": "당근", "quantity": 1, "unit": "개" },
+      { "name": "양파", "quantity": 1, "unit": "개" },
+      { "name": "고추장", "quantity": 2, "unit": "큰술" },
+      { "name": "간장", "quantity": 3, "unit": "큰술" },
+      { "name": "물", "quantity": 2, "unit": "컵" }
+    ],
+    "steps": [
+      "닭고기는 먹기 좋게 토막냅니다",
+      "감자, 당근, 양파를 큼직하게 썹니다",
+      "냄비에 닭고기와 양념을 넣고 볶습니다",
+      "물과 채소를 넣고 30분간 끓입니다",
+      "국물이 자작해지면 완성"
+    ],
+    "thumbnailUrl": null
+  },
+  {
+    "id": "recipe-010",
+    "name": "계란찜",
+    "category": "반찬",
+    "cookingTime": 15,
+    "difficulty": "easy",
+    "servings": 2,
+    "childFriendly": {
+      "minAge": 1,
+      "allergens": ["계란"],
+      "spicy": false
+    },
+    "ingredients": [
+      { "name": "계란", "quantity": 3, "unit": "개" },
+      { "name": "물", "quantity": 1, "unit": "컵" },
+      { "name": "소금", "quantity": 0.5, "unit": "작은술" },
+      { "name": "대파", "quantity": 0.5, "unit": "대" }
+    ],
+    "steps": [
+      "계란을 곱게 풀어줍니다",
+      "물과 소금을 넣고 섞습니다",
+      "다진 파를 넣고 잘 섞어줍니다",
+      "냄비에 부어 중약불에서 저어가며 익힙니다",
+      "부드럽게 익으면 완성"
+    ],
+    "thumbnailUrl": null
+  }
+]

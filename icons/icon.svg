@@ -1,0 +1,37 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background Circle -->
+  <circle cx="256" cy="256" r="256" fill="#4CAF50"/>
+
+  <!-- House Shape -->
+  <path d="M 256 100 L 140 200 L 140 380 L 372 380 L 372 200 Z" fill="#FFFFFF"/>
+
+  <!-- Roof -->
+  <path d="M 256 80 L 120 200 L 140 200 L 256 100 L 372 200 L 392 200 Z" fill="#2E7D32"/>
+
+  <!-- Door -->
+  <rect x="226" y="300" width="60" height="80" rx="5" fill="#2E7D32"/>
+
+  <!-- Window Left -->
+  <rect x="170" y="240" width="50" height="50" rx="5" fill="#81C784"/>
+  <line x1="195" y1="240" x2="195" y2="290" stroke="#2E7D32" stroke-width="3"/>
+  <line x1="170" y1="265" x2="220" y2="265" stroke="#2E7D32" stroke-width="3"/>
+
+  <!-- Window Right -->
+  <rect x="292" y="240" width="50" height="50" rx="5" fill="#81C784"/>
+  <line x1="317" y1="240" x2="317" y2="290" stroke="#2E7D32" stroke-width="3"/>
+  <line x1="292" y1="265" x2="342" y2="265" stroke="#2E7D32" stroke-width="3"/>
+
+  <!-- Fridge Icon (small) -->
+  <rect x="180" y="320" width="30" height="45" rx="3" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2"/>
+  <line x1="180" y1="340" x2="210" y2="340" stroke="#2E7D32" stroke-width="2"/>
+  <circle cx="205" cy="330" r="2" fill="#2E7D32"/>
+  <circle cx="205" cy="352" r="2" fill="#2E7D32"/>
+
+  <!-- Cooking Pot Icon (small) -->
+  <ellipse cx="317" cy="335" rx="15" ry="12" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2"/>
+  <line x1="302" y1="335" x2="332" y2="335" stroke="#2E7D32" stroke-width="2"/>
+  <rect x="312" y="323" width="10" height="5" rx="2" fill="#2E7D32"/>
+
+  <!-- Heart (representing care) -->
+  <path d="M 256 430 L 246 420 C 226 402 200 380 200 360 C 200 345 210 335 225 335 C 235 335 245 340 256 350 C 267 340 277 335 287 335 C 302 335 312 345 312 360 C 312 380 286 402 266 420 Z" fill="#FF5252"/>
+</svg>

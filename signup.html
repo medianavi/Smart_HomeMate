@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#4CAF50">
+  <title>회원가입 - Smart Homemate</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/common.css">
+  <link rel="stylesheet" href="/css/mobile.css">
+  <style>
+    .signup-page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: var(--spacing-lg);
+      background: var(--bg-primary);
+    }
+    .signup-header {
+      text-align: center;
+      margin-bottom: var(--spacing-xl);
+    }
+    .signup-header-icon {
+      font-size: 48px;
+      margin-bottom: var(--spacing-md);
+    }
+    .signup-header-title {
+      font-size: var(--font-size-2xl);
+      font-weight: var(--font-bold);
+    }
+    .signup-header-subtitle {
+      font-size: var(--font-size-sm);
+      color: var(--text-secondary);
+      margin-top: var(--spacing-xs);
+    }
+    .signup-form {
+      max-width: 400px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .signup-error {
+      background: rgba(244, 67, 54, 0.1);
+      color: var(--expired);
+      padding: var(--spacing-sm) var(--spacing-md);
+      border-radius: var(--radius-md);
+      font-size: var(--font-size-sm);
+      margin-bottom: var(--spacing-md);
+      display: none;
+    }
+    .signup-error.show {
+      display: block;
+    }
+    .password-hint {
+      font-size: var(--font-size-xs);
+      color: var(--text-secondary);
+      margin-top: var(--spacing-xs);
+    }
+    .signup-link {
+      text-align: center;
+      margin-top: var(--spacing-lg);
+      font-size: var(--font-size-sm);
+    }
+    .signup-link a {
+      color: var(--primary);
+      font-weight: var(--font-medium);
+    }
+  </style>
+</head>
+<body>
+  <div class="signup-page">
+    <div class="signup-header">
+      <div class="signup-header-icon">🏠</div>
+      <h1 class="signup-header-title">회원가입</h1>
+      <p class="signup-header-subtitle">Smart Homemate와 함께 스마트한 살림을 시작하세요</p>
+    </div>
+
+    <form class="signup-form" id="signupForm">
+      <div class="signup-error" id="errorMessage"></div>
+
+      <div class="form-group">
+        <label class="form-label" for="email">이메일</label>
+        <input
+          type="email"
+          id="email"
+          class="form-input"
+          placeholder="example@email.com"
+          required
+          autocomplete="email"
+        >
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="password">비밀번호</label>
+        <input
+          type="password"
+          id="password"
+          class="form-input"
+          placeholder="비밀번호를 입력하세요"
+          required
+          autocomplete="new-password"
+          minlength="6"
+        >
+        <p class="password-hint">6자 이상 입력해주세요</p>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="confirmPassword">비밀번호 확인</label>
+        <input
+          type="password"
+          id="confirmPassword"
+          class="form-input"
+          placeholder="비밀번호를 다시 입력하세요"
+          required
+          autocomplete="new-password"
+          minlength="6"
+        >
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-full btn-lg" id="submitBtn">
+        가입하기
+      </button>
+
+      <p class="signup-link">
+        이미 계정이 있으신가요? <a href="/login.html">로그인</a>
+      </p>
+    </form>
+  </div>
+
+  <script type="module" src="/js/pages/signup.js"></script>
+</body>
+</html>

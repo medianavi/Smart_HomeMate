@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#4CAF50">
+  <title>레시피 - Smart Homemate</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/common.css">
+  <link rel="stylesheet" href="/css/mobile.css">
+  <style>
+    .recipes-header {
+      background: var(--white);
+      padding: var(--spacing-md);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .header-title {
+      font-size: var(--font-size-xl);
+      font-weight: var(--font-bold);
+      text-align: center;
+      margin-bottom: var(--spacing-md);
+    }
+
+    .filter-section {
+      display: flex;
+      gap: var(--spacing-sm);
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .filter-btn {
+      flex: 1;
+      padding: var(--spacing-sm);
+      background: var(--gray-100);
+      border-radius: var(--radius-md);
+      font-size: var(--font-size-sm);
+      color: var(--text-secondary);
+      transition: all var(--transition-fast);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: var(--white);
+    }
+
+    .search-box {
+      position: relative;
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .search-input {
+      width: 100%;
+      padding: var(--spacing-sm) var(--spacing-sm) var(--spacing-sm) 40px;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      font-size: var(--font-size-sm);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: var(--spacing-sm);
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 16px;
+    }
+
+    .section-header {
+      padding: var(--spacing-md);
+      background: var(--gray-50);
+      font-size: var(--font-size-md);
+      font-weight: var(--font-semibold);
+      border-left: 4px solid var(--primary);
+    }
+
+    .section-header.partial {
+      border-left-color: var(--secondary);
+    }
+
+    .recipe-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: var(--spacing-md);
+      margin: var(--spacing-sm) var(--spacing-md);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .recipe-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .recipe-card.expiring {
+      border-left: 4px solid var(--expiring);
+    }
+
+    .recipe-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .recipe-name {
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-semibold);
+    }
+
+    .recipe-category {
+      font-size: var(--font-size-sm);
+      color: var(--text-secondary);
+    }
+
+    .recipe-match {
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-semibold);
+      color: var(--primary);
+      padding: var(--spacing-xs) var(--spacing-sm);
+      background: rgba(76, 175, 80, 0.1);
+      border-radius: var(--radius-full);
+    }
+
+    .recipe-meta {
+      display: flex;
+      gap: var(--spacing-md);
+      margin-top: var(--spacing-sm);
+      font-size: var(--font-size-sm);
+      color: var(--text-secondary);
+    }
+
+    .recipe-meta span {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .missing-ingredients {
+      margin-top: var(--spacing-sm);
+      padding: var(--spacing-sm);
+      background: rgba(255, 152, 0, 0.1);
+      border-radius: var(--radius-md);
+      font-size: var(--font-size-sm);
+      color: var(--expiring);
+    }
+
+    .expiring-badge {
+      display: inline-block;
+      padding: var(--spacing-xs) var(--spacing-sm);
+      background: rgba(255, 152, 0, 0.1);
+      color: var(--expiring);
+      border-radius: var(--radius-full);
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-medium);
+      margin-top: var(--spacing-sm);
+    }
+
+    .recipe-detail-modal .modal {
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .recipe-detail-header {
+      text-align: center;
+      padding-bottom: var(--spacing-lg);
+      border-bottom: 2px solid var(--gray-200);
+    }
+
+    .recipe-detail-name {
+      font-size: var(--font-size-2xl);
+      font-weight: var(--font-bold);
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .recipe-detail-meta {
+      display: flex;
+      justify-content: center;
+      gap: var(--spacing-lg);
+      margin-top: var(--spacing-md);
+    }
+
+    .ingredients-section,
+    .steps-section {
+      margin-top: var(--spacing-lg);
+    }
+
+    .section-title-detail {
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-semibold);
+      margin-bottom: var(--spacing-md);
+      padding-left: var(--spacing-sm);
+      border-left: 4px solid var(--primary);
+    }
+
+    .ingredient-item {
+      padding: var(--spacing-sm);
+      background: var(--gray-50);
+      border-radius: var(--radius-md);
+      margin-bottom: var(--spacing-xs);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .ingredient-item.missing {
+      background: rgba(255, 152, 0, 0.1);
+      color: var(--expiring);
+    }
+
+    .step-item {
+      display: flex;
+      gap: var(--spacing-md);
+      margin-bottom: var(--spacing-md);
+    }
+
+    .step-number {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-semibold);
+    }
+
+    .step-text {
+      flex: 1;
+      line-height: var(--line-height-relaxed);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <!-- Header -->
+    <header class="recipes-header">
+      <h1 class="header-title">🍳 레시피 추천</h1>
+
+      <!-- Filters -->
+      <div class="filter-section">
+        <button class="filter-btn active" data-filter="recommended">추천</button>
+        <button class="filter-btn" data-filter="all">전체보기</button>
+        <button class="filter-btn" data-filter="quick">빠른 요리</button>
+        <button class="filter-btn ai-chef-btn" id="aiChefBtn"
+          style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+          🤖 AI 쉐프
+        </button>
+      </div>
+
+      <!-- Search -->
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" class="search-input" id="searchInput" placeholder="레시피 검색...">
+      </div>
+    </header>
+
+    <!-- Recipes List -->
+    <main id="recipesMain">
+      <!-- Loading -->
+      <div class="loading" id="loadingState">
+        <div class="spinner"></div>
+      </div>
+
+      <!-- Empty State -->
+      <div class="empty-state hidden" id="emptyState">
+        <div class="empty-state-icon">🍳</div>
+        <h3 class="empty-state-title">레시피를 찾을 수 없어요</h3>
+        <p>냉장고에 식재료를 추가해보세요</p>
+        <a href="/ingredients.html" class="btn btn-primary mt-md">식재료 추가하기</a>
+      </div>
+
+      <!-- Perfect Matches -->
+      <div id="perfectSection" class="hidden">
+        <div class="section-header">
+          ✨ 지금 바로 만들 수 있어요
+        </div>
+        <div id="perfectContainer"></div>
+      </div>
+
+      <!-- Partial Matches -->
+      <div id="partialSection" class="hidden">
+        <div class="section-header partial">
+          📝 재료 조금만 더!
+        </div>
+        <div id="partialContainer"></div>
+      </div>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <a href="/index.html" class="nav-item">
+        <span class="nav-item-icon">🏠</span>
+        <span>홈</span>
+      </a>
+      <a href="/ingredients.html" class="nav-item">
+        <span class="nav-item-icon">🥬</span>
+        <span>냉장고</span>
+      </a>
+      <a href="/products.html" class="nav-item">
+        <span class="nav-item-icon">🧴</span>
+        <span>생필품</span>
+      </a>
+      <a href="/meal-plan.html" class="nav-item">
+        <span class="nav-item-icon">📅</span>
+        <span>식단</span>
+      </a>
+      <a href="/settings.html" class="nav-item">
+        <span class="nav-item-icon">⚙️</span>
+        <span>설정</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- Recipe Detail Modal -->
+  <div class="modal-overlay recipe-detail-modal" id="recipeModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title">레시피 상세</h2>
+        <button class="modal-close" id="modalClose">&times;</button>
+      </div>
+      <div class="modal-content" id="recipeDetail">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/js/pages/recipes.js"></script>
+</body>
+
+</html>

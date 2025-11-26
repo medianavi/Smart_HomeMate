@@ -1,0 +1,282 @@
+[
+  {
+    "id": "mealkit-001",
+    "name": "치즈 닭갈비 밀키트",
+    "platform": "마켓컬리",
+    "price": 18900,
+    "cookingTime": 15,
+    "difficulty": "easy",
+    "servings": 2,
+    "nutrition": {
+      "protein": 80,
+      "vegetables": 60,
+      "carbs": 40
+    },
+    "childFriendly": {
+      "minAge": 5,
+      "allergens": ["유제품"],
+      "spicy": true
+    },
+    "deeplink": "https://www.kurly.com/goods/5001234",
+    "rating": 4.5,
+    "reviews": [
+      "아이들이 정말 좋아해요!",
+      "15분만에 뚝딱 만들었어요",
+      "양념이 딱 적당해요"
+    ],
+    "thumbnailUrl": null,
+    "tags": ["간편", "인기", "아이반찬"]
+  },
+  {
+    "id": "mealkit-002",
+    "name": "소불고기 밀키트",
+    "platform": "쿠팡",
+    "price": 15900,
+    "cookingTime": 20,
+    "difficulty": "easy",
+    "servings": 3,
+    "nutrition": {
+      "protein": 90,
+      "vegetables": 50,
+      "carbs": 30
+    },
+    "childFriendly": {
+      "minAge": 3,
+      "allergens": ["대두"],
+      "spicy": false
+    },
+    "deeplink": "https://www.coupang.com/vp/products/1234567",
+    "rating": 4.7,
+    "reviews": [
+      "고기가 부드러워요",
+      "가족 모두 만족했어요",
+      "가성비 좋아요"
+    ],
+    "thumbnailUrl": null,
+    "tags": ["한식", "고기", "가족식사"]
+  },
+  {
+    "id": "mealkit-003",
+    "name": "크림 파스타 밀키트",
+    "platform": "마켓컬리",
+    "price": 12900,
+    "cookingTime": 10,
+    "difficulty": "easy",
+    "servings": 2,
+    "nutrition": {
+      "protein": 40,
+      "vegetables": 30,
+      "carbs": 90
+    },
+    "childFriendly": {
+      "minAge": 4,
+      "allergens": ["유제품", "밀"],
+      "spicy": false
+    },
+    "deeplink": "https://www.kurly.com/goods/5001235",
+    "rating": 4.3,
+    "reviews": [
+      "크림이 진해요",
+      "아이들 입맛에 딱!",
+      "10분이면 완성"
+    ],
+    "thumbnailUrl": null,
+    "tags": ["양식", "간편", "어린이"]
+  },
+  {
+    "id": "mealkit-004",
+    "name": "떡볶이 밀키트",
+    "platform": "쿠팡",
+    "price": 9900,
+    "cookingTime": 15,
+    "difficulty": "easy",
+    "servings": 2,
+    "nutrition": {
+      "protein": 20,
+      "vegetables": 40,
+      "carbs": 80
+    },
+    "childFriendly": {
+      "minAge": 6,
+      "allergens": [],
+      "spicy": true
+    },
+    "deeplink": "https://www.coupang.com/vp/products/1234568",
+    "rating": 4.6,
+    "reviews": [
+      "맵기 조절 가능해요",
+      "떡이 쫄깃해요",
+      "간식으로 좋아요"
+    ],
+    "thumbnailUrl": null,
+    "tags": ["분식", "간식", "매운맛"]
+  },
+  {
+    "id": "mealkit-005",
+    "name": "김치찌개 밀키트",
+    "platform": "오아시스",
+    "price": 14900,
+    "cookingTime": 25,
+    "difficulty": "easy",
+    "servings": 3,
+    "nutrition": {
+      "protein": 70,
+      "vegetables": 50,
+      "carbs": 20
+    },
+    "childFriendly": {
+      "minAge": 5,
+      "allergens": [],
+      "spicy": true
+    },
+    "deeplink": "https://www.oasis.co.kr/product/123456",
+    "rating": 4.4,
+    "reviews": [
+      "집에서 끓인 맛",
+      "돼지고기가 푸짐해요",
+      "국물이 시원해요"
+    ],
+    "thumbnailUrl": null,
+    "tags": ["한식", "찌개", "집밥"]
+  },
+  {
+    "id": "mealkit-006",
+    "name": "새우볼 크림 리조또",
+    "platform": "마켓컬리",
+    "price": 16900,
+    "cookingTime": 12,
+    "difficulty": "easy",
+    "servings": 2,
+    "nutrition": {
+      "protein": 60,
+      "vegetables": 40,
+      "carbs": 70
+    },
+    "childFriendly": {
+      "minAge": 4,
+      "allergens": ["갑각류", "유제품"],
+      "spicy": false
+    },
+    "deeplink": "https://www.kurly.com/goods/5001236",
+    "rating": 4.8,
+    "reviews": [
+      "레스토랑 맛이에요",
+      "새우가 싱싱해요",
+      "특별한 날 추천"
+    ],
+    "thumbnailUrl": null,
+    "tags": ["양식", "특별식", "고급"]
+  },
+  {
+    "id": "mealkit-007",
+    "name": "닭가슴살 샐러드",
+    "platform": "쿠팡",
+    "price": 11900,
+    "cookingTime": 5,
+    "difficulty": "easy",
+    "servings": 1,
+    "nutrition": {
+      "protein": 95,
+      "vegetables": 80,
+      "carbs": 10
+    },
+    "childFriendly": {
+      "minAge": 7,
+      "allergens": [],
+      "spicy": false
+    },
+    "deeplink": "https://www.coupang.com/vp/products/1234569",
+    "rating": 4.2,
+    "reviews": [
+      "다이어트 식단으로 최고",
+      "신선한 채소",
+      "건강한 한끼"
+    ],
+    "thumbnailUrl": null,
+    "tags": ["다이어트", "건강식", "샐러드"]
+  },
+  {
+    "id": "mealkit-008",
+    "name": "된장 삼겹살 밀키트",
+    "platform": "마켓컬리",
+    "price": 19900,
+    "cookingTime": 20,
+    "difficulty": "medium",
+    "servings": 3,
+    "nutrition": {
+      "protein": 85,
+      "vegetables": 60,
+      "carbs": 30
+    },
+    "childFriendly": {
+      "minAge": 5,
+      "allergens": ["대두"],
+      "spicy": false
+    },
+    "deeplink": "https://www.kurly.com/goods/5001237",
+    "rating": 4.6,
+    "reviews": [
+      "삼겹살이 두툼해요",
+      "된장 양념이 일품",
+      "맥주 안주로 굿"
+    ],
+    "thumbnailUrl": null,
+    "tags": ["한식", "고기", "저녁"]
+  },
+  {
+    "id": "mealkit-009",
+    "name": "어린이 카레 밀키트",
+    "platform": "오아시스",
+    "price": 13900,
+    "cookingTime": 30,
+    "difficulty": "easy",
+    "servings": 3,
+    "nutrition": {
+      "protein": 50,
+      "vegetables": 70,
+      "carbs": 80
+    },
+    "childFriendly": {
+      "minAge": 2,
+      "allergens": [],
+      "spicy": false
+    },
+    "deeplink": "https://www.oasis.co.kr/product/123457",
+    "rating": 4.7,
+    "reviews": [
+      "아이들이 잘 먹어요",
+      "순한 맛",
+      "야채가 많아요"
+    ],
+    "thumbnailUrl": null,
+    "tags": ["어린이", "카레", "순한맛"]
+  },
+  {
+    "id": "mealkit-010",
+    "name": "해물 짬뽕 밀키트",
+    "platform": "쿠팡",
+    "price": 17900,
+    "cookingTime": 18,
+    "difficulty": "medium",
+    "servings": 2,
+    "nutrition": {
+      "protein": 70,
+      "vegetables": 60,
+      "carbs": 75
+    },
+    "childFriendly": {
+      "minAge": 8,
+      "allergens": ["갑각류", "밀"],
+      "spicy": true
+    },
+    "deeplink": "https://www.coupang.com/vp/products/1234570",
+    "rating": 4.5,
+    "reviews": [
+      "해물이 푸짐해요",
+      "국물이 얼큰해요",
+      "맛집 부럽지 않아요"
+    ],
+    "thumbnailUrl": null,
+    "tags": ["중식", "해물", "얼큰"]
+  }
+]

@@ -1,0 +1,193 @@
+/* Mobile Responsive Styles - Smart Homemate */
+
+/* Small phones (320px - 375px) */
+@media screen and (max-width: 375px) {
+  :root {
+    --font-size-md: 14px;
+    --font-size-lg: 16px;
+    --font-size-xl: 18px;
+    --font-size-2xl: 20px;
+    --spacing-md: 12px;
+    --spacing-lg: 16px;
+  }
+
+  .tabs {
+    gap: var(--spacing-xs);
+  }
+
+  .tab {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    font-size: var(--font-size-xs);
+  }
+
+  .nav-item {
+    padding: var(--spacing-xs);
+  }
+}
+
+/* Medium phones (376px - 480px) - default mobile */
+@media screen and (min-width: 376px) and (max-width: 480px) {
+  .container {
+    padding: 0 var(--spacing-md);
+  }
+}
+
+/* Large phones & small tablets (481px - 768px) */
+@media screen and (min-width: 481px) and (max-width: 768px) {
+  .container {
+    max-width: 600px;
+  }
+
+  .modal {
+    max-width: 600px;
+    border-radius: var(--radius-xl);
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .modal-overlay {
+    align-items: center;
+  }
+
+  .bottom-nav {
+    max-width: 600px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  }
+}
+
+/* Tablets (769px+) */
+@media screen and (min-width: 769px) {
+  .container {
+    max-width: 480px;
+  }
+
+  .page {
+    padding-top: var(--spacing-lg);
+  }
+
+  .modal {
+    max-width: 480px;
+    border-radius: var(--radius-xl);
+    margin: auto;
+  }
+
+  .modal-overlay {
+    align-items: center;
+  }
+
+  .bottom-nav {
+    max-width: 480px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    box-shadow: var(--shadow-lg);
+  }
+}
+
+/* Landscape orientation */
+@media screen and (orientation: landscape) and (max-height: 500px) {
+  .modal {
+    max-height: 85vh;
+  }
+
+  .page {
+    padding-bottom: 60px;
+  }
+
+  .bottom-nav {
+    padding: var(--spacing-xs) 0;
+  }
+
+  .nav-item {
+    flex-direction: row;
+    gap: var(--spacing-sm);
+  }
+}
+
+/* Dark mode (system preference) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-primary: #121212;
+    --bg-secondary: #1E1E1E;
+    --bg-card: #2D2D2D;
+    --text-primary: #FFFFFF;
+    --text-secondary: #B3B3B3;
+    --text-disabled: #666666;
+    --gray-100: #2D2D2D;
+    --gray-200: #3D3D3D;
+    --gray-300: #4D4D4D;
+  }
+
+  .header {
+    background: var(--bg-secondary);
+    border-color: var(--gray-200);
+  }
+
+  .bottom-nav {
+    background: var(--bg-secondary);
+    border-color: var(--gray-200);
+  }
+
+  .card {
+    background: var(--bg-card);
+  }
+
+  .modal {
+    background: var(--bg-secondary);
+  }
+
+  .tabs {
+    background: var(--gray-200);
+  }
+
+  .tab.active {
+    background: var(--bg-card);
+  }
+
+  .form-input {
+    background: var(--bg-card);
+    border-color: var(--gray-300);
+    color: var(--text-primary);
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Safe area (notch, home indicator) */
+@supports (padding-top: env(safe-area-inset-top)) {
+  .header {
+    padding-top: calc(var(--spacing-md) + env(safe-area-inset-top));
+  }
+
+  .bottom-nav {
+    padding-bottom: calc(var(--spacing-sm) + env(safe-area-inset-bottom));
+  }
+
+  .page {
+    padding-bottom: calc(80px + env(safe-area-inset-bottom));
+  }
+}
+
+/* Touch-friendly tap targets */
+@media (hover: none) and (pointer: coarse) {
+  .btn,
+  .tab,
+  .nav-item,
+  .form-input {
+    min-height: 44px;
+  }
+
+  .btn-sm {
+    min-height: 36px;
+  }
+}

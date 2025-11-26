@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#4CAF50">
+  <title>설정 - Smart Homemate</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/common.css">
+  <link rel="stylesheet" href="/css/mobile.css">
+  <style>
+    .settings-page {
+      padding-bottom: 100px;
+    }
+
+    .settings-section {
+      background: var(--white);
+      margin-bottom: var(--spacing-md);
+      padding: var(--spacing-lg);
+    }
+
+    .section-title {
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-semibold);
+      margin-bottom: var(--spacing-md);
+      padding-bottom: var(--spacing-sm);
+      border-bottom: 2px solid var(--gray-200);
+    }
+
+    .setting-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--spacing-md) 0;
+      border-bottom: 1px solid var(--gray-100);
+    }
+
+    .setting-item:last-child {
+      border-bottom: none;
+    }
+
+    .setting-info h3 {
+      font-size: var(--font-size-md);
+      font-weight: var(--font-medium);
+      margin-bottom: 4px;
+    }
+
+    .setting-info p {
+      font-size: var(--font-size-sm);
+      color: var(--text-secondary);
+    }
+
+    .toggle-switch {
+      position: relative;
+      width: 50px;
+      height: 28px;
+    }
+
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .toggle-slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: var(--gray-300);
+      transition: var(--transition-fast);
+      border-radius: 28px;
+    }
+
+    .toggle-slider:before {
+      position: absolute;
+      content: "";
+      height: 20px;
+      width: 20px;
+      left: 4px;
+      bottom: 4px;
+      background-color: white;
+      transition: var(--transition-fast);
+      border-radius: 50%;
+    }
+
+    input:checked+.toggle-slider {
+      background-color: var(--primary);
+    }
+
+    input:checked+.toggle-slider:before {
+      transform: translateX(22px);
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-md);
+      padding: var(--spacing-lg);
+      background: var(--white);
+      margin-bottom: var(--spacing-md);
+    }
+
+    .user-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+    }
+
+    .user-details h2 {
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-semibold);
+      margin-bottom: 4px;
+    }
+
+    .user-details p {
+      font-size: var(--font-size-sm);
+      color: var(--text-secondary);
+    }
+
+    .danger-zone {
+      background: rgba(244, 67, 54, 0.05);
+      border: 1px solid rgba(244, 67, 54, 0.2);
+    }
+
+    .btn-danger {
+      background: var(--expired);
+      color: var(--white);
+    }
+
+    .btn-danger:hover {
+      background: #D32F2F;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page settings-page">
+    <header class="header">
+      <h1 class="header-title">⚙️ 설정</h1>
+    </header>
+
+    <main class="container">
+      <!-- User Info -->
+      <div class="user-info">
+        <div class="user-avatar">👤</div>
+        <div class="user-details">
+          <h2 id="userName">사용자</h2>
+          <p id="userEmail">loading...</p>
+        </div>
+      </div>
+
+      <!-- Notification Settings -->
+      <section class="settings-section">
+        <h2 class="section-title">🔔 알림 설정</h2>
+
+        <div class="setting-item">
+          <div class="setting-info">
+            <h3>알림 받기</h3>
+            <p>푸시 알림을 활성화합니다</p>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" id="notificationEnabled">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-item">
+          <div class="setting-info">
+            <h3>유통기한 알림</h3>
+            <p>유통기한 D-3, D-1, 당일 알림</p>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" id="expiryAlerts">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-item">
+          <div class="setting-info">
+            <h3>재구매 알림</h3>
+            <p>생필품 재구매 시기 알림</p>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" id="repurchaseAlerts">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <label class="form-label">나이</label>
+        <input type="number" class="form-input" id="childAge" placeholder="예: 5" min="0" max="18">
+  </div>
+
+  <div class="form-group">
+    <label class="form-label">알레르기</label>
+    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;">
+      <label style="display: flex; align-items: center; gap: 8px;">
+        <input type="checkbox" value="땅콩" class="allergy-checkbox">
+        <span>땅콩</span>
+      </label>
+      <label style="display: flex; align-items: center; gap: 8px;">
+        <input type="checkbox" value="우유" class="allergy-checkbox">
+        <span>우유</span>
+      </label>
+      <label style="display: flex; align-items: center; gap: 8px;">
+        <input type="checkbox" value="계란" class="allergy-checkbox">
+        <span>계란</span>
+      </label>
+      <label style="display: flex; align-items: center; gap: 8px;">
+        <input type="checkbox" value="대두" class="allergy-checkbox">
+        <span>대두</span>
+      </label>
+      <label style="display: flex; align-items: center; gap: 8px;">
+        <input type="checkbox" value="밀" class="allergy-checkbox">
+        <span>밀</span>
+      </label>
+      <label style="display: flex; align-items: center; gap: 8px;">
+        <input type="checkbox" value="갑각류" class="allergy-checkbox">
+        <span>갑각류</span>
+      </label>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label class="form-label">매운맛 가능</label>
+    <label class="toggle-switch">
+      <input type="checkbox" id="spicyPreference">
+      <span class="toggle-slider"></span>
+    </label>
+  </div>
+
+  <button class="btn btn-primary btn-full mt-md" id="saveChildInfoBtn">
+    저장하기
+  </button>
+  </section>
+
+  <!-- Account -->
+  <section class="settings-section">
+    <h2 class="section-title">👤 계정</h2>
+
+    <div class="setting-item">
+      <div class="setting-info">
+        <h3>로그아웃</h3>
+        <p>계정에서 로그아웃합니다</p>
+      </div>
+      <button class="btn btn-outline btn-sm" id="logoutBtn">
+        로그아웃
+      </button>
+    </div>
+  </section>
+
+  <!-- Danger Zone -->
+  <section class="settings-section danger-zone">
+    <h2 class="section-title">⚠️ 위험 영역</h2>
+
+    <div class="setting-item">
+      <div class="setting-info">
+        <h3>모든 데이터 초기화</h3>
+        <p>모든 식재료, 생필품, 장보기 리스트가 삭제됩니다</p>
+      </div>
+      <button class="btn btn-danger btn-sm" id="resetDataBtn">
+        초기화
+      </button>
+    </div>
+  </section>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <a href="/index.html" class="nav-item">
+      <span class="nav-item-icon">🏠</span>
+      <span>홈</span>
+    </a>
+    <a href="/ingredients.html" class="nav-item">
+      <span class="nav-item-icon">🥬</span>
+      <span>냉장고</span>
+    </a>
+    <a href="/products.html" class="nav-item">
+      <span class="nav-item-icon">🧴</span>
+      <span>생필품</span>
+    </a>
+    <a href="/meal-plan.html" class="nav-item">
+      <span class="nav-item-icon">📅</span>
+      <span>식단</span>
+    </a>
+    <a href="/settings.html" class="nav-item active">
+      <span class="nav-item-icon">⚙️</span>
+      <span>설정</span>
+    </a>
+  </nav>
+  </div>
+
+  <script type="module" src="/js/pages/settings.js"></script>
+</body>
+
+</html>

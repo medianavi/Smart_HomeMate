@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#4CAF50">
+  <title>Smart Homemate - 스마트 살림 관리</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/common.css">
+  <link rel="stylesheet" href="/css/mobile.css">
+  <style>
+    .home-header {
+      padding: var(--spacing-lg);
+      background: var(--white);
+    }
+    .home-greeting {
+      font-size: var(--font-size-lg);
+      color: var(--text-secondary);
+    }
+    .home-question {
+      font-size: var(--font-size-2xl);
+      font-weight: var(--font-bold);
+      margin-top: var(--spacing-xs);
+    }
+    .home-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--spacing-md);
+      padding: var(--spacing-md);
+    }
+    .action-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: var(--spacing-lg);
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    }
+    .action-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+    .action-card-icon {
+      font-size: 40px;
+      margin-bottom: var(--spacing-sm);
+    }
+    .action-card-title {
+      font-size: var(--font-size-md);
+      font-weight: var(--font-semibold);
+    }
+    .action-card-desc {
+      font-size: var(--font-size-xs);
+      color: var(--text-secondary);
+      margin-top: var(--spacing-xs);
+    }
+    .home-section {
+      padding: var(--spacing-md);
+    }
+    .section-title {
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-semibold);
+      margin-bottom: var(--spacing-md);
+    }
+    .alert-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: var(--spacing-md);
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-md);
+      margin-bottom: var(--spacing-sm);
+    }
+    .alert-icon {
+      font-size: 24px;
+    }
+    .alert-content {
+      flex: 1;
+    }
+    .alert-title {
+      font-weight: var(--font-medium);
+    }
+    .alert-desc {
+      font-size: var(--font-size-sm);
+      color: var(--text-secondary);
+    }
+    .loading-screen {
+      position: fixed;
+      inset: 0;
+      background: var(--white);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+    .loading-screen.hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div class="loading-screen" id="loadingScreen">
+    <div class="spinner"></div>
+    <p style="margin-top: 16px; color: var(--text-secondary);">로딩 중...</p>
+  </div>
+
+  <div class="page" id="mainContent" style="display: none;">
+    <!-- Header -->
+    <header class="home-header">
+      <p class="home-greeting" id="greeting">안녕하세요!</p>
+      <h1 class="home-question">오늘은 어떤 하루예요?</h1>
+    </header>
+
+    <!-- Quick Actions -->
+    <section class="home-actions">
+      <a href="/recipes.html" class="action-card">
+        <div class="action-card-icon">🍳</div>
+        <h3 class="action-card-title">직접 요리할게요</h3>
+        <p class="action-card-desc">냉장고 재료로 만들기</p>
+      </a>
+      <a href="/mealkits.html" class="action-card">
+        <div class="action-card-icon">🍱</div>
+        <h3 class="action-card-title">밀키트 쓸게요</h3>
+        <p class="action-card-desc">간편하게 한끼</p>
+      </a>
+      <a href="/ingredients.html" class="action-card">
+        <div class="action-card-icon">🥬</div>
+        <h3 class="action-card-title">냉장고</h3>
+        <p class="action-card-desc">식재료 관리</p>
+      </a>
+      <a href="/shopping-list.html" class="action-card">
+        <div class="action-card-icon">🛒</div>
+        <h3 class="action-card-title">장보기</h3>
+        <p class="action-card-desc">장보기 리스트</p>
+      </a>
+    </section>
+
+    <!-- Alerts Section -->
+    <section class="home-section" id="alertsSection" style="display: none;">
+      <h2 class="section-title">🔔 알림</h2>
+      <div id="alertsList"></div>
+    </section>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <a href="/index.html" class="nav-item active">
+        <span class="nav-item-icon">🏠</span>
+        <span>홈</span>
+      </a>
+      <a href="/ingredients.html" class="nav-item">
+        <span class="nav-item-icon">🥬</span>
+        <span>냉장고</span>
+      </a>
+      <a href="/products.html" class="nav-item">
+        <span class="nav-item-icon">🧴</span>
+        <span>생필품</span>
+      </a>
+      <a href="/meal-plan.html" class="nav-item">
+        <span class="nav-item-icon">📅</span>
+        <span>식단</span>
+      </a>
+      <a href="/settings.html" class="nav-item">
+        <span class="nav-item-icon">⚙️</span>
+        <span>설정</span>
+      </a>
+    </nav>
+  </div>
+
+  <script type="module">
+    import { onAuthChange, getUserProfile } from '/js/services/auth.service.js';
+    import { setUser, setUserProfile } from '/js/utils/state.js';
+
+    const loadingScreen = document.getElementById('loadingScreen');
+    const mainContent = document.getElementById('mainContent');
+    const greeting = document.getElementById('greeting');
+
+    // Register Service Worker for PWA
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js')
+          .then(registration => {
+            console.log('Service Worker registered:', registration);
+          })
+          .catch(error => {
+            console.error('Service Worker registration failed:', error);
+          });
+      });
+    }
+
+    // Check auth state
+    onAuthChange(async (user) => {
+      if (user) {
+        // User is logged in
+        setUser(user);
+
+        // Get user profile
+        const profile = await getUserProfile(user.uid);
+        if (profile) {
+          setUserProfile(profile);
+        }
+
+        // Update greeting
+        const email = user.email;
+        const name = email.split('@')[0];
+        greeting.textContent = `안녕하세요, ${name}님!`;
+
+        // Show main content
+        loadingScreen.classList.add('hidden');
+        mainContent.style.display = 'block';
+      } else {
+        // Not logged in, redirect to login
+        window.location.href = '/login.html';
+      }
+    });
+  </script>
+</body>
+</html>

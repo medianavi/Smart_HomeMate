@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#4CAF50">
+  <title>냉장고 - Smart Homemate</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/common.css">
+  <link rel="stylesheet" href="/css/mobile.css">
+  <style>
+    .ingredients-header {
+      background: var(--white);
+      padding: var(--spacing-md);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--spacing-md);
+    }
+    .header-title {
+      font-size: var(--font-size-xl);
+      font-weight: var(--font-bold);
+    }
+    .add-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: var(--white);
+      font-size: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    /* Storage Tabs */
+    .storage-tabs {
+      display: flex;
+      gap: var(--spacing-sm);
+      margin-bottom: var(--spacing-sm);
+    }
+    .storage-tab {
+      flex: 1;
+      padding: var(--spacing-sm);
+      text-align: center;
+      background: var(--gray-100);
+      border-radius: var(--radius-md);
+      font-size: var(--font-size-sm);
+      color: var(--text-secondary);
+      transition: all var(--transition-fast);
+    }
+    .storage-tab.active {
+      background: var(--primary);
+      color: var(--white);
+    }
+    .storage-tab-icon {
+      font-size: 20px;
+      display: block;
+      margin-bottom: 2px;
+    }
+    /* Category Tabs */
+    .category-tabs {
+      display: flex;
+      gap: var(--spacing-xs);
+      overflow-x: auto;
+      padding-bottom: var(--spacing-xs);
+      -webkit-overflow-scrolling: touch;
+    }
+    .category-tab {
+      padding: var(--spacing-xs) var(--spacing-md);
+      background: var(--gray-100);
+      border-radius: var(--radius-full);
+      font-size: var(--font-size-sm);
+      white-space: nowrap;
+      color: var(--text-secondary);
+      transition: all var(--transition-fast);
+    }
+    .category-tab.active {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+    /* Ingredients List */
+    .ingredients-list {
+      padding: var(--spacing-md);
+      padding-bottom: 100px;
+    }
+    .ingredient-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: var(--spacing-md);
+      margin-bottom: var(--spacing-sm);
+      box-shadow: var(--shadow-sm);
+    }
+    .ingredient-card.expired {
+      border-left: 4px solid var(--expired);
+    }
+    .ingredient-card.expiring {
+      border-left: 4px solid var(--expiring);
+    }
+    .ingredient-card.fresh {
+      border-left: 4px solid var(--fresh);
+    }
+    .ingredient-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: var(--spacing-sm);
+    }
+    .ingredient-info {
+      flex: 1;
+    }
+    .ingredient-name {
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-semibold);
+    }
+    .ingredient-meta {
+      font-size: var(--font-size-sm);
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+    .ingredient-expiry {
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-semibold);
+      padding: var(--spacing-xs) var(--spacing-sm);
+      border-radius: var(--radius-full);
+    }
+    .ingredient-expiry.expired {
+      background: rgba(244, 67, 54, 0.1);
+      color: var(--expired);
+    }
+    .ingredient-expiry.expiring {
+      background: rgba(255, 152, 0, 0.1);
+      color: var(--expiring);
+    }
+    .ingredient-expiry.fresh {
+      background: rgba(76, 175, 80, 0.1);
+      color: var(--fresh);
+    }
+    .ingredient-actions {
+      display: flex;
+      gap: var(--spacing-sm);
+      margin-top: var(--spacing-sm);
+    }
+    .ingredient-action {
+      flex: 1;
+      padding: var(--spacing-xs) var(--spacing-sm);
+      font-size: var(--font-size-sm);
+      border-radius: var(--radius-md);
+      background: var(--gray-100);
+      color: var(--text-secondary);
+      text-align: center;
+      transition: all var(--transition-fast);
+    }
+    .ingredient-action:hover {
+      background: var(--gray-200);
+    }
+    .ingredient-action.primary {
+      background: var(--primary);
+      color: var(--white);
+    }
+    /* Add Modal */
+    .modal-content {
+      padding-top: var(--spacing-md);
+    }
+    .search-container {
+      position: relative;
+      margin-bottom: var(--spacing-lg);
+    }
+    .search-input {
+      width: 100%;
+      padding: var(--spacing-md);
+      padding-left: 48px;
+      border: 2px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      font-size: var(--font-size-md);
+    }
+    .search-input:focus {
+      border-color: var(--primary);
+      outline: none;
+    }
+    .search-icon {
+      position: absolute;
+      left: var(--spacing-md);
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 20px;
+    }
+    /* Quick Add Templates */
+    .quick-add-section {
+      margin-bottom: var(--spacing-lg);
+    }
+    .section-label {
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-medium);
+      color: var(--text-secondary);
+      margin-bottom: var(--spacing-sm);
+    }
+    .quick-add-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--spacing-sm);
+    }
+    .quick-add-btn {
+      padding: var(--spacing-sm);
+      background: var(--gray-100);
+      border-radius: var(--radius-md);
+      font-size: var(--font-size-sm);
+      text-align: center;
+      transition: all var(--transition-fast);
+    }
+    .quick-add-btn:hover {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+    .quick-add-icon {
+      font-size: 20px;
+      display: block;
+      margin-bottom: 2px;
+    }
+    /* Form Fields */
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--spacing-md);
+    }
+    .radio-group {
+      display: flex;
+      gap: var(--spacing-sm);
+    }
+    .radio-btn {
+      flex: 1;
+      padding: var(--spacing-sm);
+      background: var(--gray-100);
+      border-radius: var(--radius-md);
+      text-align: center;
+      font-size: var(--font-size-sm);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+    .radio-btn.active {
+      background: var(--primary);
+      color: var(--white);
+    }
+    .radio-btn input {
+      display: none;
+    }
+    /* Voice Button */
+    .voice-btn {
+      position: absolute;
+      right: var(--spacing-sm);
+      top: 50%;
+      transform: translateY(-50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--gray-100);
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .voice-btn.recording {
+      background: var(--expired);
+      color: var(--white);
+      animation: pulse 1s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: translateY(-50%) scale(1); }
+      50% { transform: translateY(-50%) scale(1.1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- Header -->
+    <header class="ingredients-header">
+      <div class="header-top">
+        <h1 class="header-title">🥬 냉장고</h1>
+        <button class="add-btn" id="addBtn" aria-label="식재료 추가">+</button>
+      </div>
+
+      <!-- Storage Location Tabs -->
+      <div class="storage-tabs">
+        <button class="storage-tab active" data-storage="all">
+          <span class="storage-tab-icon">📦</span>
+          전체
+        </button>
+        <button class="storage-tab" data-storage="냉장실">
+          <span class="storage-tab-icon">❄️</span>
+          냉장실
+        </button>
+        <button class="storage-tab" data-storage="냉동실">
+          <span class="storage-tab-icon">🧊</span>
+          냉동실
+        </button>
+        <button class="storage-tab" data-storage="상온">
+          <span class="storage-tab-icon">🏠</span>
+          상온
+        </button>
+      </div>
+
+      <!-- Category Tabs -->
+      <div class="category-tabs">
+        <button class="category-tab active" data-category="all">전체</button>
+        <button class="category-tab" data-category="vegetable">🥬 채소</button>
+        <button class="category-tab" data-category="meat">🥩 육류</button>
+        <button class="category-tab" data-category="seafood">🐟 해산물</button>
+        <button class="category-tab" data-category="dairy">🥛 유제품</button>
+        <button class="category-tab" data-category="egg">🥚 계란</button>
+        <button class="category-tab" data-category="fruit">🍎 과일</button>
+        <button class="category-tab" data-category="sauce">🧂 소스</button>
+        <button class="category-tab" data-category="other">📦 기타</button>
+      </div>
+    </header>
+
+    <!-- Ingredients List -->
+    <main class="ingredients-list" id="ingredientsList">
+      <!-- Loading State -->
+      <div class="loading" id="loadingState">
+        <div class="spinner"></div>
+      </div>
+
+      <!-- Empty State -->
+      <div class="empty-state hidden" id="emptyState">
+        <div class="empty-state-icon">🥬</div>
+        <h3 class="empty-state-title">냉장고가 비어있어요</h3>
+        <p>+ 버튼을 눌러 식재료를 추가해보세요</p>
+      </div>
+
+      <!-- Ingredient Cards Container -->
+      <div id="ingredientsContainer"></div>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <a href="/index.html" class="nav-item">
+        <span class="nav-item-icon">🏠</span>
+        <span>홈</span>
+      </a>
+      <a href="/ingredients.html" class="nav-item active">
+        <span class="nav-item-icon">🥬</span>
+        <span>냉장고</span>
+      </a>
+      <a href="/products.html" class="nav-item">
+        <span class="nav-item-icon">🧴</span>
+        <span>생필품</span>
+      </a>
+      <a href="/meal-plan.html" class="nav-item">
+        <span class="nav-item-icon">📅</span>
+        <span>식단</span>
+      </a>
+      <a href="/settings.html" class="nav-item">
+        <span class="nav-item-icon">⚙️</span>
+        <span>설정</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- Add Ingredient Modal -->
+  <div class="modal-overlay" id="addModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title">식재료 추가</h2>
+        <button class="modal-close" id="modalClose">&times;</button>
+      </div>
+
+      <div class="modal-content">
+        <!-- Search Input -->
+        <div style="margin-bottom: var(--spacing-sm);">
+          <div class="search-container">
+            <span class="search-icon">🔍</span>
+            <input
+              type="text"
+              class="search-input"
+              id="ingredientSearch"
+              placeholder="재료 이름을 직접 입력하거나 아래에서 선택하세요"
+              list="ingredientSuggestions"
+              autocomplete="off"
+            >
+            <datalist id="ingredientSuggestions"></datalist>
+            <button class="voice-btn" id="voiceBtn" aria-label="음성 입력">🎤</button>
+          </div>
+          <p style="font-size: 12px; color: var(--text-secondary); margin-top: 4px; margin-left: 12px;">
+            💡 원하는 재료를 직접 입력하거나, 아래 버튼에서 선택할 수 있습니다
+          </p>
+        </div>
+
+        <!-- Quick Add Templates -->
+        <div class="quick-add-section">
+          <p class="section-label">자주 쓰는 재료</p>
+          <div class="quick-add-grid" id="quickAddGrid">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Form Fields -->
+        <form id="addIngredientForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">수량</label>
+              <input type="number" class="form-input" id="quantity" value="1" min="1">
+            </div>
+            <div class="form-group">
+              <label class="form-label">단위</label>
+              <select class="form-input" id="unit">
+                <option value="개">개</option>
+                <option value="g">g</option>
+                <option value="kg">kg</option>
+                <option value="ml">ml</option>
+                <option value="L">L</option>
+                <option value="팩">팩</option>
+                <option value="봉">봉</option>
+                <option value="묶음">묶음</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">저장 위치</label>
+            <div class="radio-group" id="storageGroup">
+              <label class="radio-btn active">
+                <input type="radio" name="storage" value="냉장실" checked>
+                ❄️ 냉장실
+              </label>
+              <label class="radio-btn">
+                <input type="radio" name="storage" value="냉동실">
+                🧊 냉동실
+              </label>
+              <label class="radio-btn">
+                <input type="radio" name="storage" value="상온">
+                🏠 상온
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">카테고리</label>
+            <select class="form-input" id="category">
+              <option value="vegetable">🥬 채소</option>
+              <option value="meat">🥩 육류</option>
+              <option value="seafood">🐟 해산물</option>
+              <option value="dairy">🥛 유제품</option>
+              <option value="egg">🥚 계란</option>
+              <option value="grain">🌾 곡물</option>
+              <option value="sauce">🧂 소스/양념</option>
+              <option value="fruit">🍎 과일</option>
+              <option value="frozen">🧊 냉동식품</option>
+              <option value="other">📦 기타</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">유통기한</label>
+            <input type="date" class="form-input" id="expiryDate">
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full btn-lg mt-md" id="submitBtn">
+            추가하기
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/js/pages/ingredients.js"></script>
+</body>
+</html>

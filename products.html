@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#4CAF50">
+  <title>생필품 - Smart Homemate</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/common.css">
+  <link rel="stylesheet" href="/css/mobile.css">
+  <style>
+    .products-header {
+      background: var(--white);
+      padding: var(--spacing-md);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--spacing-md);
+    }
+    .header-title {
+      font-size: var(--font-size-xl);
+      font-weight: var(--font-bold);
+    }
+    .header-actions {
+      display: flex;
+      gap: var(--spacing-sm);
+    }
+    .scan-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--secondary);
+      color: var(--white);
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .add-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: var(--white);
+      font-size: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    /* Scanner Modal */
+    .scanner-container {
+      width: 100%;
+      max-width: 400px;
+      margin: 0 auto;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--black);
+    }
+    .scanner-hint {
+      text-align: center;
+      margin-top: var(--spacing-md);
+      color: var(--text-secondary);
+      font-size: var(--font-size-sm);
+    }
+    .manual-input-link {
+      text-align: center;
+      margin-top: var(--spacing-lg);
+      color: var(--primary);
+      cursor: pointer;
+    }
+    /* Product Card */
+    .product-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: var(--spacing-md);
+      margin-bottom: var(--spacing-sm);
+      box-shadow: var(--shadow-sm);
+    }
+    .product-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: var(--spacing-sm);
+    }
+    .product-info {
+      flex: 1;
+    }
+    .product-name {
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-semibold);
+      margin-bottom: 4px;
+    }
+    .product-brand {
+      font-size: var(--font-size-sm);
+      color: var(--text-secondary);
+    }
+    .product-quantity {
+      font-size: var(--font-size-md);
+      color: var(--text-primary);
+      margin-top: 4px;
+    }
+    /* Stock Gauge */
+    .stock-gauge {
+      width: 100%;
+      height: 8px;
+      background: var(--gray-200);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+      margin-top: var(--spacing-sm);
+    }
+    .stock-gauge-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width var(--transition-normal);
+    }
+    .stock-gauge-fill.low {
+      background: var(--expiring);
+    }
+    .stock-gauge-fill.empty {
+      background: var(--expired);
+    }
+    .repurchase-info {
+      font-size: var(--font-size-sm);
+      color: var(--text-secondary);
+      margin-top: var(--spacing-xs);
+    }
+    .repurchase-info.urgent {
+      color: var(--expiring);
+      font-weight: var(--font-medium);
+    }
+    .product-actions {
+      display: flex;
+      gap: var(--spacing-sm);
+      margin-top: var(--spacing-sm);
+    }
+    .product-action {
+      flex: 1;
+      padding: var(--spacing-xs) var(--spacing-sm);
+      font-size: var(--font-size-sm);
+      border-radius: var(--radius-md);
+      background: var(--gray-100);
+      color: var(--text-secondary);
+      text-align: center;
+    }
+    .product-action.primary {
+      background: var(--primary);
+      color: var(--white);
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- Header -->
+    <header class="products-header">
+      <div class="header-top">
+        <h1 class="header-title">🧴 생필품</h1>
+        <div class="header-actions">
+          <button class="scan-btn" id="scanBtn" aria-label="바코드 스캔">📷</button>
+          <button class="add-btn" id="addBtn" aria-label="생필품 추가">+</button>
+        </div>
+      </div>
+
+      <!-- Category Tabs -->
+      <div class="category-tabs">
+        <button class="category-tab active" data-category="all">전체</button>
+        <button class="category-tab" data-category="bathroom">🚿 욕실</button>
+        <button class="category-tab" data-category="kitchen">🍽️ 주방</button>
+        <button class="category-tab" data-category="cleaning">🧹 청소</button>
+        <button class="category-tab" data-category="baby">👶 유아</button>
+        <button class="category-tab" data-category="laundry">👕 세탁</button>
+        <button class="category-tab" data-category="other">📦 기타</button>
+      </div>
+    </header>
+
+    <!-- Products List -->
+    <main class="ingredients-list" id="productsList">
+      <!-- Loading -->
+      <div class="loading" id="loadingState">
+        <div class="spinner"></div>
+      </div>
+
+      <!-- Empty State -->
+      <div class="empty-state hidden" id="emptyState">
+        <div class="empty-state-icon">🧴</div>
+        <h3 class="empty-state-title">등록된 생필품이 없어요</h3>
+        <p>📷 버튼으로 바코드를 스캔하거나<br>+ 버튼으로 직접 추가해보세요</p>
+      </div>
+
+      <!-- Products Container -->
+      <div id="productsContainer"></div>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <a href="/index.html" class="nav-item">
+        <span class="nav-item-icon">🏠</span>
+        <span>홈</span>
+      </a>
+      <a href="/ingredients.html" class="nav-item">
+        <span class="nav-item-icon">🥬</span>
+        <span>냉장고</span>
+      </a>
+      <a href="/products.html" class="nav-item active">
+        <span class="nav-item-icon">🧴</span>
+        <span>생필품</span>
+      </a>
+      <a href="/meal-plan.html" class="nav-item">
+        <span class="nav-item-icon">📅</span>
+        <span>식단</span>
+      </a>
+      <a href="/settings.html" class="nav-item">
+        <span class="nav-item-icon">⚙️</span>
+        <span>설정</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- Scanner Modal -->
+  <div class="modal-overlay" id="scannerModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title">바코드 스캔</h2>
+        <button class="modal-close" id="scannerClose">&times;</button>
+      </div>
+      <div class="modal-content">
+        <div class="scanner-container">
+          <div id="reader" style="width: 100%;"></div>
+        </div>
+        <p class="scanner-hint">바코드를 카메라에 맞춰주세요</p>
+        <p class="manual-input-link" id="manualInputLink">
+          바코드를 찾을 수 없나요? 직접 입력하기 →
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Product Modal -->
+  <div class="modal-overlay" id="addModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title">생필품 추가</h2>
+        <button class="modal-close" id="addModalClose">&times;</button>
+      </div>
+      <div class="modal-content">
+        <form id="addProductForm">
+          <div class="form-group">
+            <label class="form-label">바코드 번호 (선택)</label>
+            <input type="text" class="form-input" id="barcode" placeholder="8801234567890">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">제품명 *</label>
+            <input type="text" class="form-input" id="productName" placeholder="예: 화이트 물티슈" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">브랜드</label>
+            <input type="text" class="form-input" id="brand" placeholder="예: 깨끗나라">
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">수량</label>
+              <input type="number" class="form-input" id="quantity" value="1" min="1">
+            </div>
+            <div class="form-group">
+              <label class="form-label">카테고리</label>
+              <select class="form-input" id="category">
+                <option value="bathroom">🚿 욕실</option>
+                <option value="kitchen">🍽️ 주방</option>
+                <option value="cleaning">🧹 청소</option>
+                <option value="baby">👶 유아</option>
+                <option value="laundry">👕 세탁</option>
+                <option value="other">📦 기타</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full btn-lg mt-md" id="submitBtn">
+            추가하기
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Load html5-qrcode library -->
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <script type="module" src="/js/pages/products.js"></script>
+</body>
+</html>
