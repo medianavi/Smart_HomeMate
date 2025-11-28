@@ -29,13 +29,37 @@ const loadingState = document.getElementById('loadingState');
 const emptyState = document.getElementById('emptyState');
 const ingredientsContainer = document.getElementById('ingredientsContainer');
 const addBtn = document.getElementById('addBtn');
+const cameraBtn = document.getElementById('cameraBtn');
 const addModal = document.getElementById('addModal');
 const modalClose = document.getElementById('modalClose');
+const cameraModal = document.getElementById('cameraModal');
+const cameraModalClose = document.getElementById('cameraModalClose');
 const addForm = document.getElementById('addIngredientForm');
 const ingredientSearch = document.getElementById('ingredientSearch');
 const quickAddGrid = document.getElementById('quickAddGrid');
 const storageGroup = document.getElementById('storageGroup');
 const voiceBtn = document.getElementById('voiceBtn');
+
+// Camera Elements
+const cameraPreview = document.getElementById('cameraPreview');
+const cameraCanvas = document.getElementById('cameraCanvas');
+const imagePreview = document.getElementById('imagePreview');
+const previewImage = document.getElementById('previewImage');
+const cameraControls = document.getElementById('cameraControls');
+const analysisControls = document.getElementById('analysisControls');
+const captureBtn = document.getElementById('captureBtn');
+const cancelCameraBtn = document.getElementById('cancelCameraBtn');
+const analyzeBtn = document.getElementById('analyzeBtn');
+const retakeBtn = document.getElementById('retakeBtn');
+const addAllBtn = document.getElementById('addAllBtn');
+const analysisLoading = document.getElementById('analysisLoading');
+const analysisResult = document.getElementById('analysisResult');
+const analysisResultList = document.getElementById('analysisResultList');
+
+// Camera State
+let cameraStream = null;
+let capturedImageData = null;
+let analyzedIngredients = [];
 
 // Initialize
 onAuthChange((user) => {
@@ -69,11 +93,27 @@ function setupEventListeners() {
   // Add button
   addBtn.addEventListener('click', openModal);
 
+  // Camera button
+  cameraBtn.addEventListener('click', openCameraModal);
+
   // Modal close
   modalClose.addEventListener('click', closeModal);
   addModal.addEventListener('click', (e) => {
     if (e.target === addModal) closeModal();
   });
+
+  // Camera modal close
+  cameraModalClose.addEventListener('click', closeCameraModal);
+  cameraModal.addEventListener('click', (e) => {
+    if (e.target === cameraModal) closeCameraModal();
+  });
+
+  // Camera controls
+  captureBtn.addEventListener('click', capturePhoto);
+  cancelCameraBtn.addEventListener('click', closeCameraModal);
+  analyzeBtn.addEventListener('click', analyzePhoto);
+  retakeBtn.addEventListener('click', resetCamera);
+  addAllBtn.addEventListener('click', addAllIngredients);
 
   // Form submit
   addForm.addEventListener('submit', handleAddIngredient);
@@ -398,4 +438,263 @@ function showToast(message) {
     toast.classList.remove('show');
     setTimeout(() => toast.remove(), 300);
   }, 2000);
+}
+
+// ========== Camera & AI Analysis Functions ==========
+
+// Open camera modal
+async function openCameraModal() {
+  cameraModal.classList.add('active');
+
+  // Reset state
+  cameraPreview.style.display = 'block';
+  imagePreview.style.display = 'none';
+  cameraControls.style.display = 'flex';
+  analysisControls.style.display = 'none';
+  analysisLoading.style.display = 'none';
+  analysisResult.style.display = 'none';
+
+  try {
+    // Request camera access
+    cameraStream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: 'environment' }, // Use back camera on mobile
+      audio: false
+    });
+
+    cameraPreview.srcObject = cameraStream;
+  } catch (error) {
+    console.error('Camera access error:', error);
+    alert('카메라에 접근할 수 없습니다. 권한을 확인해주세요.');
+    closeCameraModal();
+  }
+}
+
+// Close camera modal
+function closeCameraModal() {
+  // Stop camera stream
+  if (cameraStream) {
+    cameraStream.getTracks().forEach(track => track.stop());
+    cameraStream = null;
+  }
+
+  cameraModal.classList.remove('active');
+  capturedImageData = null;
+  analyzedIngredients = [];
+}
+
+// Capture photo
+function capturePhoto() {
+  const canvas = cameraCanvas;
+  const video = cameraPreview;
+
+  // Set canvas size to video size
+  canvas.width = video.videoWidth;
+  canvas.height = video.videoHeight;
+
+  // Draw video frame to canvas
+  const ctx = canvas.getContext('2d');
+  ctx.drawImage(video, 0, 0);
+
+  // Convert to base64
+  capturedImageData = canvas.toDataURL('image/jpeg', 0.8);
+
+  // Show preview
+  previewImage.src = capturedImageData;
+  cameraPreview.style.display = 'none';
+  imagePreview.style.display = 'block';
+
+  // Stop camera
+  if (cameraStream) {
+    cameraStream.getTracks().forEach(track => track.stop());
+    cameraStream = null;
+  }
+
+  // Update UI
+  cameraControls.style.display = 'none';
+  analysisControls.style.display = 'block';
+  retakeBtn.style.display = 'none';
+  analyzeBtn.style.display = 'block';
+  addAllBtn.style.display = 'none';
+}
+
+// Reset camera
+async function resetCamera() {
+  cameraPreview.style.display = 'block';
+  imagePreview.style.display = 'none';
+  cameraControls.style.display = 'flex';
+  analysisControls.style.display = 'none';
+  analysisResult.style.display = 'none';
+  capturedImageData = null;
+  analyzedIngredients = [];
+
+  try {
+    cameraStream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: 'environment' },
+      audio: false
+    });
+    cameraPreview.srcObject = cameraStream;
+  } catch (error) {
+    console.error('Camera restart error:', error);
+    alert('카메라를 다시 시작할 수 없습니다.');
+    closeCameraModal();
+  }
+}
+
+// Analyze photo with AI
+async function analyzePhoto() {
+  if (!capturedImageData) {
+    alert('먼저 사진을 촬영해주세요.');
+    return;
+  }
+
+  // Show loading
+  analyzeBtn.style.display = 'none';
+  retakeBtn.style.display = 'none';
+  analysisLoading.style.display = 'block';
+
+  try {
+    const response = await fetch('/api/analyze-ingredients', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        imageData: capturedImageData
+      })
+    });
+
+    if (!response.ok) {
+      const errorData = await response.json();
+      throw new Error(errorData.error || 'AI 분석 실패');
+    }
+
+    const result = await response.json();
+    analyzedIngredients = result.ingredients || [];
+
+    // Show results
+    displayAnalysisResults(result);
+
+  } catch (error) {
+    console.error('Analysis error:', error);
+    alert('AI 분석에 실패했습니다: ' + error.message);
+
+    // Show retake button
+    analysisLoading.style.display = 'none';
+    retakeBtn.style.display = 'block';
+  }
+}
+
+// Display analysis results
+function displayAnalysisResults(result) {
+  analysisLoading.style.display = 'none';
+  analysisResult.style.display = 'block';
+  retakeBtn.style.display = 'block';
+  addAllBtn.style.display = 'block';
+
+  if (!result.ingredients || result.ingredients.length === 0) {
+    analysisResultList.innerHTML = `
+      <p style="text-align: center; color: var(--text-secondary); padding: var(--spacing-lg);">
+        식재료를 찾을 수 없습니다. 다시 촬영해보세요.
+      </p>
+    `;
+    return;
+  }
+
+  // Show summary if available
+  let html = '';
+  if (result.summary) {
+    html += `
+      <div style="background: var(--primary-light); padding: var(--spacing-sm); border-radius: var(--radius-md); margin-bottom: var(--spacing-md);">
+        <p style="font-size: var(--font-size-sm); color: var(--primary-dark);">
+          💡 ${result.summary}
+        </p>
+      </div>
+    `;
+  }
+
+  // Show ingredient list
+  html += result.ingredients.map((item, index) => {
+    const categoryIcon = {
+      vegetable: '🥬',
+      fruit: '🍎',
+      meat: '🥩',
+      seafood: '🐟',
+      dairy: '🥛',
+      grain: '🌾',
+      sauce: '🧂',
+      other: '📦'
+    }[item.category] || '📦';
+
+    const confidenceColor = {
+      high: 'var(--fresh)',
+      medium: 'var(--expiring)',
+      low: 'var(--text-secondary)'
+    }[item.confidence] || 'var(--text-secondary)';
+
+    return `
+      <div style="background: var(--white); border: 1px solid var(--gray-200); border-radius: var(--radius-md); padding: var(--spacing-sm); margin-bottom: var(--spacing-xs);">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <div style="font-weight: var(--font-semibold);">
+              ${categoryIcon} ${item.name}
+            </div>
+            <div style="font-size: var(--font-size-sm); color: var(--text-secondary); margin-top: 2px;">
+              ${item.quantity}${item.unit} · ${item.storage} · 유통기한 약 ${item.estimatedExpiry}일
+            </div>
+          </div>
+          <div style="font-size: var(--font-size-xs); color: ${confidenceColor};">
+            ${item.confidence === 'high' ? '✓' : item.confidence === 'medium' ? '~' : '?'}
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  analysisResultList.innerHTML = html;
+}
+
+// Add all analyzed ingredients
+async function addAllIngredients() {
+  if (analyzedIngredients.length === 0) {
+    alert('추가할 식재료가 없습니다.');
+    return;
+  }
+
+  addAllBtn.disabled = true;
+  addAllBtn.textContent = '추가 중...';
+
+  try {
+    let successCount = 0;
+
+    for (const item of analyzedIngredients) {
+      try {
+        // Calculate expiry date
+        const expiryDate = new Date();
+        expiryDate.setDate(expiryDate.getDate() + (item.estimatedExpiry || 7));
+
+        await addIngredient(currentUser.uid, {
+          name: item.name,
+          quantity: item.quantity,
+          unit: item.unit,
+          storage: item.storage,
+          category: item.category,
+          expiryDate: formatDateISO(expiryDate)
+        });
+
+        successCount++;
+      } catch (error) {
+        console.error(`Failed to add ${item.name}:`, error);
+      }
+    }
+
+    closeCameraModal();
+    showToast(`${successCount}개 식재료 추가됨`);
+
+  } catch (error) {
+    console.error('Error adding ingredients:', error);
+    alert('식재료 추가 중 오류가 발생했습니다.');
+  } finally {
+    addAllBtn.disabled = false;
+    addAllBtn.textContent = '✓ 전체 추가';
+  }
 }
